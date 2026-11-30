@@ -371,6 +371,8 @@
 
     $$("#vigSeg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.id === state.vig)); });
     $("#vigOn").checked = !!state.vig;
+    $("#vigAddon").classList.toggle("off", !state.vig);
+    $("#addon").classList.toggle("off", !(state.ofertaPrio && state.prio));
     $("#vigSeg").hidden = !state.vig;
     var f = state.vig ? vigFaixa(state.vig, n) : null;
     setF("vigProc", plural(n).replace("classe", "processo"));
