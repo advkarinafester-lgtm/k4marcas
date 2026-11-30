@@ -107,6 +107,9 @@
   $('[data-href="ig"]').href = "https://instagram.com/" + C.instagram;
   $('[data-href="site"]').href = "https://" + C.site;
   $('[data-href="mail"]').href = "mailto:" + C.email;
+  // perfil do Google ao vivo (mapa oficial com nota e nº de avaliações)
+  if (C.googleBusca) $("#gmap").src = "https://www.google.com/maps?output=embed&hl=pt-BR&q=" + encodeURIComponent(C.googleBusca);
+  $("#gReviews").href = C.googleAvaliacoes || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.googleBusca || "K4 Marcas Santo André");
 
   setF("prioPrazo", CFG.prioritario.prazo);
   setF("prioVagas", CFG.prioritario.proximasVagas);

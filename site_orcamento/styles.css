@@ -192,6 +192,15 @@ section { padding: 96px 0; position: relative; }
 .auth-badge svg { display: block; width: 36px; height: 36px; color: #1f4fa8; margin: 0 auto 4px; }
 .auth-item h3 { font-size: clamp(24px, 3vw, 36px); font-weight: 700; }
 .google-card { border-radius: 20px; overflow: hidden; box-shadow: 0 30px 70px -30px rgba(0,0,0,.9); }
+.google-live { border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px -30px rgba(0,0,0,.9); }
+.google-map { position: relative; aspect-ratio: 4 / 3.4; background: #e9e6ee; }
+.google-map iframe, .google-map .google-fallback { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.google-map .google-fallback { object-fit: cover; object-position: top; }
+.google-map iframe { z-index: 1; }
+.google-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 18px; color: #1b1b1b; font-size: 14px; font-weight: 600; }
+.google-foot .stars { color: #fbbc05; margin-right: 6px; }
+@media (max-width: 520px) { .google-map { aspect-ratio: 1 / 1.1; } .google-foot .btn { width: 100%; } }
+@media print { .google-map iframe { display: none; } }
 @media (max-width: 900px) { .auth { grid-template-columns: 1fr; } }
 
 /* ---------- Timeline INPI ---------- */

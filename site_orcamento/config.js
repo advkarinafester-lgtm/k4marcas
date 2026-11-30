@@ -11,6 +11,10 @@ window.K4_CONFIG = {
     instagram: "k4marcas",
     site: "k4marcas.com.br",
     endereco: "Rua Giovanni Battista Pirelli, 271 - Vila Homero Thon, Santo André - SP, 09111-340",
+    // Perfil no Google: busca usada no mapa (mostra nota e nº de avaliações em tempo real)
+    // e link para a página de avaliações.
+    googleBusca: "K4 Marcas | Escritório de Propriedade Intelectual, Rua Giovanni Battista Pirelli, 271, Santo André - SP",
+    googleAvaliacoes: "https://share.google/mfTVAVtL12lwffPwF",
   },
 
   parcelas: 12,

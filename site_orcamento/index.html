@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261130" />
+  <link rel="stylesheet" href="styles.css?v=20261130b" />
 </head>
 <body>
 
@@ -164,7 +164,16 @@
         <h3>Nenhuma reclamação no Reclame Aqui</h3>
       </div>
     </div>
-    <img class="google-card rv" src="assets/google-k4.jpg" alt="Perfil da K4 Marcas no Google: nota 5,0 com 40 avaliações" loading="lazy" />
+    <div class="google-live rv">
+      <div class="google-map">
+        <iframe id="gmap" title="Perfil da K4 Marcas no Google Maps, com nota e avaliações" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <img class="google-fallback" src="assets/google-k4.jpg" alt="Perfil da K4 Marcas no Google: nota 5,0 com avaliações" />
+      </div>
+      <div class="google-foot">
+        <span><b class="stars">★★★★★</b> Avaliações em tempo real no Google</span>
+        <a class="btn sm" id="gReviews" target="_blank" rel="noopener">Ver todas as avaliações</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -519,7 +528,7 @@
 
 <a class="btn wa float-cta" id="floatCta" href="#investimento"><svg><use href="#i-wa"/></svg>Ver investimento e aceitar</a>
 
-<script src="config.js?v=20261130"></script>
-<script src="proposta.js?v=20261130"></script>
+<script src="config.js?v=20261130b"></script>
+<script src="proposta.js?v=20261130b"></script>
 </body>
 </html>
