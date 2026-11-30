@@ -187,9 +187,9 @@ section { padding: 96px 0; position: relative; }
 .auth-badge .g { font-family: Arial, sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -1px; }
 .auth-badge .g span:nth-child(1){color:#4285f4}.auth-badge .g span:nth-child(2){color:#ea4335}.auth-badge .g span:nth-child(3){color:#fbbc05}.auth-badge .g span:nth-child(4){color:#4285f4}.auth-badge .g span:nth-child(5){color:#34a853}.auth-badge .g span:nth-child(6){color:#ea4335}
 .stars { color: #fbbc05; font-size: 16px; letter-spacing: 1px; }
-.auth-badge .ra { font-size: 11px; line-height: 1.2; }
-.auth-badge .ra b { display: block; color: #6aa81e; font-size: 15px; font-style: italic; }
-.auth-badge svg { width: 38px; height: 38px; color: #1f4fa8; margin: 0 auto 4px; }
+.auth-badge .ra { width: 100%; font-size: 11px; line-height: 1.2; white-space: nowrap; }
+.auth-badge .ra b { display: block; color: #6aa81e; font-size: 12.5px; font-style: italic; letter-spacing: -.2px; }
+.auth-badge svg { display: block; width: 36px; height: 36px; color: #1f4fa8; margin: 0 auto 4px; }
 .auth-item h3 { font-size: clamp(24px, 3vw, 36px); font-weight: 700; }
 .google-card { border-radius: 20px; overflow: hidden; box-shadow: 0 30px 70px -30px rgba(0,0,0,.9); }
 @media (max-width: 900px) { .auth { grid-template-columns: 1fr; } }
