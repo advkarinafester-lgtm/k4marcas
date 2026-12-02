@@ -5,20 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K4 Marcas — Registro de Marca no INPI</title>
 <meta name="description" content="Registre sua marca no INPI com acompanhamento do início ao certificado. Consulta de viabilidade gratuita.">
+<link rel="icon" type="image/png" href="img/simbolo-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   /* ====== Ajuste aqui as cores da marca K4 ====== */
   :root{
-    --ink:#0f1b2d;        /* texto principal / fundo escuro */
-    --muted:#5b6678;      /* texto secundário */
-    --line:#e6e9ef;       /* bordas */
+    --ink:#0e0a28;        /* azul-noite da marca */
+    --muted:#5d5a72;      /* texto secundário */
+    --line:#e9e7f0;       /* bordas */
     --bg:#ffffff;
-    --soft:#f5f7fa;       /* fundo de seção alternada */
-    --accent:#1f5eff;     /* cor de destaque (botões) */
+    --soft:#f7f6fa;       /* fundo de seção alternada */
+    --accent:#e5176b;     /* magenta da marca (botões) */
     --accent-ink:#ffffff;
-    --ok:#14a06b;
+    --ok:#e5176b;
+    --brand-grad:linear-gradient(135deg,#0f0054 0%,#050014 45%,#000 60%,#75001a 100%);
     --radius:14px;
     --max:1120px;
   }
@@ -44,8 +46,9 @@
   header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
   header.scrolled{border-bottom-color:var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .logo{font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.03em}
-  .logo span{color:var(--accent)}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo .sym{height:34px;width:auto}
+  .logo .wm{height:17px;width:auto}
   .nav .btn{padding:11px 20px;font-size:15px}
 
   /* Hero */
@@ -94,10 +97,10 @@
 
   /* Split */
   .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-  .panel{background:var(--ink);color:#fff;border-radius:20px;padding:40px}
+  .panel{background:var(--brand-grad);color:#fff;border-radius:20px;padding:40px}
   .panel ul{list-style:none;display:grid;gap:16px}
   .panel li{display:flex;gap:12px;font-size:16px}
-  .panel svg{flex:none;margin-top:4px;color:#7fa6ff}
+  .panel svg{flex:none;margin-top:4px;color:#ff5c9d}
 
   /* FAQ */
   .faq{max-width:780px;margin:40px auto 0}
@@ -111,12 +114,13 @@
   .center h2{margin:0 auto}
 
   /* Final CTA */
-  .final{background:var(--ink);color:#fff;border-radius:24px;padding:72px 32px;text-align:center}
+  .final{background:var(--brand-grad);color:#fff;border-radius:24px;padding:72px 32px;text-align:center}
   .final h2{margin:0 auto;color:#fff}
-  .final p{color:#b8c2d3;margin:16px auto 32px;max-width:520px}
+  .final .mark{height:56px;width:auto;margin:0 auto 28px}
+  .final p{color:#cfc9de;margin:16px auto 32px;max-width:520px}
 
   footer{padding:48px 0;color:var(--muted);font-size:14px}
-  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:28px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:28px}
 
   /* Floating WhatsApp */
   .wa{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.35);transition:transform .15s}
@@ -148,7 +152,7 @@
 
 <header id="top">
   <div class="wrap nav">
-    <a href="#top" class="logo" aria-label="K4 Marcas">K4<span>.</span>marcas</a>
+    <a href="#top" class="logo" aria-label="K4 Marcas"><img class="sym" src="img/simbolo-dark.png" alt=""><img class="wm" src="img/k4marcas-dark.png" alt="K4 Marcas"></a>
     <a href="#consulta" class="btn">Consultar <span>minha marca</span></a>
   </div>
 </header>
@@ -277,6 +281,7 @@
   <section>
     <div class="wrap">
       <div class="final reveal">
+        <img class="mark" src="img/simbolo-white.png" alt="">
         <h2>Descubra hoje se sua marca pode ser registrada.</h2>
         <p>A consulta é gratuita e você recebe a resposta pelo WhatsApp.</p>
         <a href="#consulta" class="btn">Consultar minha marca</a>
@@ -287,9 +292,8 @@
 
 <footer>
   <div class="wrap foot">
-    <!-- TODO: preencher razão social, CNPJ e responsável técnico -->
-    <span>© <span id="ano"></span> K4 Marcas · CNPJ 00.000.000/0000-00</span>
-    <span>Atendimento online para todo o Brasil</span>
+    <span>© <span id="ano"></span> K4 Marcas e Patentes LTDA · CNPJ 55.997.683/0001-95</span>
+    <a href="#" class="js-wa" style="text-decoration:none">WhatsApp (11) 91087-7780</a>
   </div>
 </footer>
 
@@ -298,11 +302,13 @@
 </a>
 
 <script>
-  // ====== TODO: troque pelo número de WhatsApp da K4 (DDI + DDD + número, só dígitos) ======
-  const WHATSAPP = "5500000000000";
+  const WHATSAPP = "5511910877780"; // (11) 91087-7780
 
   const waLink = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-  document.getElementById("wa").href = waLink("Olá! Vim pelo site e quero registrar minha marca.");
+  document.querySelectorAll("#wa, .js-wa").forEach((a) => {
+    a.href = waLink("Olá! Vim pelo site e quero registrar minha marca.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
   document.getElementById("ano").textContent = new Date().getFullYear();
 
   document.getElementById("consulta").addEventListener("submit", (e) => {
