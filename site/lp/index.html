@@ -97,7 +97,7 @@
   .tile p{color:var(--muted);margin-top:8px;font-size:15px}
 
   /* Steps */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;counter-reset:s}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:56px;counter-reset:s}
   .step{padding-right:24px;position:relative}
   .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:15px;margin-bottom:20px;position:relative;z-index:1}
   .step::after{content:"";position:absolute;top:20px;left:40px;right:0;height:1px;background:var(--line)}
@@ -112,22 +112,58 @@
   .review footer b{font-weight:700}
   .review footer span{color:var(--muted);font-size:13px}
 
-  /* Offer */
-  .offer{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border-radius:24px;overflow:hidden;border:1px solid var(--line);margin-top:48px}
-  .offer-list{padding:44px;background:var(--bg)}
-  .offer-list ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
-  .offer-list li{display:flex;gap:10px;font-weight:500}
-  .offer-list svg{flex:none;margin-top:4px;color:var(--accent)}
-  .offer-list .note{font-size:12px;color:var(--muted);margin-top:24px}
-  .offer-pay{background:var(--brand-grad);color:#fff;padding:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px}
-  .offer-pay small{font-size:14px;color:#cfc9de}
-  .offer-pay .big{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.03em}
-  .offer-pay .big em{font-style:normal;font-size:22px;font-weight:700;margin-left:6px}
-  .offer-pay .btn{margin-top:24px}
+  /* Logos */
+  .logos-sec{padding:72px 0}
+  .logos{width:100%;max-width:760px;margin:8px auto 0;border-radius:20px}
 
-  /* Audience */
-  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
-  .chips span{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;background:var(--bg)}
+  /* Plans */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;align-items:stretch}
+  .plan{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column}
+  .plan.featured{border:2px solid var(--accent);box-shadow:0 30px 60px -40px rgba(229,23,107,.55)}
+  .plan .tag{position:absolute;top:-13px;left:28px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}
+  .plan h3{font-size:22px}
+  .plan-sub{color:var(--muted);font-size:15px;margin:6px 0 22px}
+  .plan ul{list-style:none;display:grid;gap:12px;margin-bottom:28px;font-size:15px}
+  .plan li{display:flex;gap:10px}
+  .plan li svg{flex:none;margin-top:4px;color:var(--accent)}
+  .plan li.off{color:#a8a5b8}
+  .plan li i{flex:none;width:16px;text-align:center;font-style:normal}
+  .plan .btn{margin-top:auto;width:100%}
+  .btn.outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn.outline:hover{background:var(--ink);color:#fff;box-shadow:none}
+  .plan-notes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:32px;font-size:14px;color:var(--muted);text-align:center}
+  .plan-notes b{color:var(--ink)}
+
+  /* Steps prazo */
+  .prazo{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:rgba(229,23,107,.08);border-radius:999px;padding:4px 10px;margin-bottom:10px}
+
+  /* Team */
+  .split{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+  .team-photo{width:100%;border-radius:24px;aspect-ratio:4/5;object-fit:cover}
+  .team{list-style:none;display:grid;gap:22px;margin-top:28px}
+  .team li{border-left:2px solid var(--accent);padding-left:18px}
+  .team b{display:block;font-size:17px}
+  .team span{color:var(--muted);font-size:15px}
+
+  /* Cases */
+  .cases{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+  .case{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .case img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+  .case figcaption{padding:14px 16px}
+  .case b{display:block}
+  .case span{font-size:14px;color:var(--muted)}
+  .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:40px}
+  .badge{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-size:15px}
+  .ra{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2e7d32;color:#fff;font-size:11px;font-weight:800}
+  .reviews{margin-top:32px}
+
+  /* News */
+  .news{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+  .news-card{display:flex;flex-direction:column;gap:10px;text-decoration:none;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;padding-bottom:20px;transition:border-color .15s}
+  .news-card:hover{border-color:var(--ink)}
+  .news-card img{width:100%;aspect-ratio:900/415;object-fit:cover}
+  .news-card span{font-weight:700;font-size:17px;padding:0 20px;line-height:1.35}
+  .news-card small{color:var(--accent);font-weight:700;padding:0 20px}
 
   /* FAQ */
   .faq{max-width:780px;margin:40px auto 0}
@@ -165,10 +201,13 @@
   @media (max-width:900px){
     section{padding:72px 0}
     .hero{padding:36px 0 56px}
-    .hero-grid,.offer{grid-template-columns:1fr;gap:40px}
-    .offer{gap:0}
-    .grid3,.reviews{grid-template-columns:1fr}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .grid3,.reviews,.plans,.news{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr;gap:40px}
+    .cases{grid-template-columns:1fr 1fr}
+    .team-photo{aspect-ratio:4/3}
     .steps{grid-template-columns:1fr 1fr;gap:36px 0}
+    .cases .case img{aspect-ratio:1}
     .step::after{display:none}
     .stats-grid{grid-template-columns:1fr 1fr}
     .stat:nth-child(3){border-left:0}
@@ -178,10 +217,9 @@
   }
   @media (max-width:520px){
     .wrap{padding:0 16px}
-    .steps,.offer-list ul{grid-template-columns:1fr}
+    .steps,.cases{grid-template-columns:1fr}
     .row2{grid-template-columns:1fr;gap:0}
     .card{padding:22px}
-    .offer-list,.offer-pay{padding:28px 22px}
     .final{padding:56px 20px;border-radius:20px}
     .logo .wm{height:14px}
   }
@@ -204,7 +242,7 @@
       <div>
         <p class="eyebrow">Registro de marca no INPI</p>
         <h1>Sua marca é seu ativo. <em>Garanta que ela seja só sua.</em></h1>
-        <p class="lead">Cuidamos de todo o processo no INPI, da pesquisa de viabilidade à decisão final, para você seguir focado no seu negócio.</p>
+        <p class="lead">Mais do que protocolo, entregamos estratégia. Do parecer de viabilidade ao certificado, cuidamos de todo o processo no INPI para você.</p>
         <ul class="checks">
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Protocolo do pedido em até 24 horas</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Especialistas exclusivamente em marcas</li>
@@ -215,8 +253,8 @@
 
       <form class="card" id="consulta" autocomplete="on" novalidate>
         <div class="fields">
-          <h3>Fale com um especialista</h3>
-          <p class="small">Consulta gratuita e sem compromisso.</p>
+          <h3>Receba seu orçamento</h3>
+          <p class="small">Gratuito e sem compromisso. Respondemos pelo WhatsApp.</p>
           <label for="marca">Nome da marca</label>
           <input id="marca" name="marca" placeholder="Ex.: Café Aurora" required>
           <div class="row2">
@@ -241,97 +279,122 @@
   <!-- NÚMEROS -->
   <div class="stats">
     <div class="wrap stats-grid">
-      <div class="stat"><b>+2.000</b><span>marcas registradas</span></div>
+      <div class="stat"><b>+2.000</b><span>registros realizados</span></div>
       <div class="stat"><b>24h</b><span>para protocolar seu pedido</span></div>
       <div class="stat"><b>5,0 ★</b><span>avaliação no Google</span></div>
-      <div class="stat"><b>100%</b><span>online, em todo o Brasil</span></div>
+      <div class="stat"><b>0</b><span>reclamações no Reclame Aqui</span></div>
     </div>
   </div>
 
-  <!-- RISCO -->
-  <section>
+  <!-- MARCAS ATENDIDAS -->
+  <section class="logos-sec">
+    <div class="wrap center">
+      <p class="eyebrow">Marcas que confiam na K4</p>
+      <img class="logos reveal" src="img/marcas-atendidas.jpg" alt="Logotipos de marcas atendidas pela K4: Nuvix, Movimy, Leash, Ardaza Home, MoveGeo, Fazio, Tudo Para, Santo Spa, Escalada Mentoria, Manamoon, Garimpador, Santools, RedPill, HOF Pro, Diamond Master Group, NC Suplementos, Naticast" loading="lazy">
+    </div>
+  </section>
+
+  <!-- VANTAGENS -->
+  <section class="soft">
     <div class="wrap">
       <p class="eyebrow">Por que registrar</p>
-      <h2 class="reveal">CNPJ, domínio e @ não protegem sua marca. Só o registro no INPI protege.</h2>
-      <div class="grid3">
-        <div class="tile reveal"><div class="num">01</div><h3>Quem registra primeiro, leva</h3><p>A marca pertence a quem pede o registro primeiro, e não a quem a usa há mais tempo.</p></div>
-        <div class="tile reveal"><div class="num">02</div><h3>Trocar de nome custa caro</h3><p>Fachada, embalagens, site, redes sociais e a confiança dos clientes: tudo precisaria ser refeito.</p></div>
-        <div class="tile reveal"><div class="num">03</div><h3>Exclusividade e credibilidade</h3><p>Com o registro, você impede o uso por concorrentes e ganha o direito de usar o símbolo ®.</p></div>
-      </div>
+      <h2 class="reveal">CNPJ, domínio e @ não protegem sua marca. O registro no INPI, sim.</h2>
+      <div class="grid3"><div class="tile reveal"><div class="num">01</div><h3>Proteção nacional exclusiva</h3><p>Só você pode usar a marca no seu ramo, em todo o território nacional.</p></div><div class="tile reveal"><div class="num">02</div><h3>Loja Oficial nos marketplaces</h3><p>O registro é requisito para o selo de Loja Oficial em marketplaces como o Mercado Livre.</p></div><div class="tile reveal"><div class="num">03</div><h3>Proteção do catálogo</h3><p>Base para denunciar e derrubar anúncios que copiam a sua marca.</p></div><div class="tile reveal"><div class="num">04</div><h3>Escala com segurança</h3><p>Invista em tráfego e marketing sem o risco de ter que trocar de nome.</p></div><div class="tile reveal"><div class="num">05</div><h3>Um ativo que se valoriza</h3><p>Marca registrada pode ser licenciada, franqueada ou vendida.</p></div><div class="tile reveal"><div class="num">06</div><h3>Mais credibilidade</h3><p>O símbolo ® transmite confiança e profissionalismo aos seus clientes.</p></div></div>
     </div>
   </section>
 
-  <!-- COMO FUNCIONA -->
-  <section class="soft">
-    <div class="wrap">
-      <p class="eyebrow">Como funciona</p>
-      <h2 class="reveal">Você cuida do negócio. A burocracia fica com a gente.</h2>
-      <div class="steps">
-        <div class="step reveal"><h3>Viabilidade</h3><p>Pesquisamos a base do INPI para avaliar se a sua marca é única e registrável.</p></div>
-        <div class="step reveal"><h3>Protocolo em 24h</h3><p>Preparamos a documentação, definimos as classes e protocolamos o pedido.</p></div>
-        <div class="step reveal"><h3>Acompanhamento</h3><p>Monitoramos as publicações do INPI, respondemos exigências e avisamos você mensalmente.</p></div>
-        <div class="step reveal"><h3>Certificado</h3><p>Com a concessão, sua marca fica protegida em todo o Brasil por 10 anos, renováveis.</p></div>
-      </div>
-      <div class="cta-row"><a href="#consulta" class="btn">Começar meu registro</a></div>
-    </div>
-  </section>
-
-  <!-- DEPOIMENTOS -->
+  <!-- PROCESSO -->
   <section>
     <div class="wrap">
+      <p class="eyebrow">Como funciona</p>
+      <h2 class="reveal">Do protocolo ao certificado, em 5 fases.</h2>
+      <p class="lead" style="margin-top:16px">A análise completa do INPI leva de 15 a 18 meses. Acompanhamos cada fase e avisamos você a cada movimentação.</p>
+      <div class="steps"><div class="step reveal"><span class="prazo">Até 24h</span><h3>Protocolo</h3><p>Preparamos o formulário técnico e protocolamos o pedido.</p></div><div class="step reveal"><span class="prazo">30 a 45 dias</span><h3>Exame formal</h3><p>O INPI faz o diagnóstico inicial do pedido.</p></div><div class="step reveal"><span class="prazo">60 dias</span><h3>Prazo de oposição</h3><p>Terceiros podem se manifestar. Se houver oposição, fazemos a defesa.</p></div><div class="step reveal"><span class="prazo">10 a 12 meses</span><h3>Exame de mérito</h3><p>O INPI analisa e decide sobre o registro.</p></div><div class="step reveal"><span class="prazo">30 a 90 dias</span><h3>Certificado</h3><p>Concessão e emissão do certificado, válido por 10 anos.</p></div></div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section class="soft" id="planos">
+    <div class="wrap">
       <div class="center">
-        <p class="eyebrow">Depoimentos</p>
-        <h2 class="reveal">Mais de 2.000 empresas já confiaram na K4.</h2>
+        <p class="eyebrow">Planos</p>
+        <h2 class="reveal">Escolha o nível de proteção da sua marca.</h2>
+        <p class="lead" style="margin-top:16px">Honorários em até 12x. Quanto mais classes, menor o valor por classe.</p>
       </div>
-      <div class="reviews">
-        <figure class="review reveal"><p>“Um atendimento excepcional, amei a agilidade para responder as dúvidas em questão. Com certeza uma das melhores para registro de marca.”</p><footer><b>Larissa Rafaela</b><span>Google ★★★★★</span></footer></figure>
-        <figure class="review reveal"><p>“Escritório super responsável, com excelência em registro de marcas, agradeço a atenção de sempre.”</p><footer><b>Alan Neris</b><span>Google ★★★★★</span></footer></figure>
-        <figure class="review reveal"><p>“Uma equipe super atenciosa, me explicaram como será cada etapa e esclareceram todas as minhas dúvidas. Obrigada por me ajudarem no registro da minha marca!”</p><footer><b>Aline Fabiany</b><span>Google ★★★★★</span></footer></figure>
-        <figure class="review reveal"><p>“Um ótimo atendimento! Desde o momento do contrato até o restante dos trâmites processuais. Tenha certeza de que vocês estão em ótimas mãos.”</p><footer><b>Anderson Yuri</b><span>Google ★★★★★</span></footer></figure>
-        <figure class="review reveal"><p>“A Dra. Karina é extremamente dedicada e competente. Sem dúvidas que cada marca que for confiada a ela terá o melhor cuidado, zelo e atenção.”</p><footer><b>Gabriela Ribeiro</b><span>Google ★★★★★</span></footer></figure>
-        <figure class="review reveal"><p>“Empresa séria, sempre disposta a ajudar. Esclarece situações de uma forma muito fácil de compreender. Recomendo muito.”</p><footer><b>Marcio Soares Moreira</b><span>Google ★★★★★</span></footer></figure>
+      <div class="plans">
+        <div class="plan reveal">
+          
+          <h3>Start</h3><p class="plan-sub">O essencial para proteger sua marca com segurança.</p>
+          <ul><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Parecer de viabilidade completo</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Documentos e cadastros</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Protocolo no INPI em até 24h</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Acompanhamento e relatórios técnicos</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Certificado válido por 10 anos</li><li class="off"><i>–</i>Recurso contra indeferimento</li><li class="off"><i>–</i>Logotipo + guia da marca</li></ul>
+          <a href="#consulta" class="btn outline" data-plano="Start">Quero o plano Start</a>
+        </div>
+        <div class="plan reveal featured">
+          <span class="tag">Mais escolhido</span>
+          <h3>Intermediário</h3><p class="plan-sub">Proteção completa, com 1 recurso incluso.</p>
+          <ul><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Parecer de viabilidade completo</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Documentos e cadastros</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Protocolo no INPI em até 24h</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Acompanhamento e relatórios técnicos</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Certificado válido por 10 anos</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>1 recurso contra indeferimento</li><li class="off"><i>–</i>Logotipo + guia da marca</li></ul>
+          <a href="#consulta" class="btn" data-plano="Intermediário">Quero o plano Intermediário</a>
+        </div>
+        <div class="plan reveal">
+          
+          <h3>Avançado</h3><p class="plan-sub">Blindagem total e identidade visual da marca.</p>
+          <ul><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Parecer de viabilidade completo</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Documentos e cadastros</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Protocolo no INPI em até 24h</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Acompanhamento e relatórios técnicos</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Certificado válido por 10 anos</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Recurso + novo protocolo</li><li class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Logotipo + guia da marca</li></ul>
+          <a href="#consulta" class="btn outline" data-plano="Avançado">Quero o plano Avançado</a>
+        </div>
+      </div>
+      <div class="plan-notes">
+        <span><b>Opcional:</b> trâmite prioritário para quem vende em marketplaces e plataformas digitais</span>
+        <span><b>Opcional:</b> vigilância de marca após o registro</span>
+        <span>Taxas do INPI pagas diretamente ao órgão, com desconto para MEI, ME e EPP</span>
       </div>
     </div>
   </section>
 
-  <!-- OFERTA -->
+  <!-- EQUIPE -->
+  <section>
+    <div class="wrap split">
+      <img class="team-photo reveal" src="img/equipe.jpg" alt="Equipe da K4 Marcas no escritório" loading="lazy">
+      <div>
+        <p class="eyebrow">Quem cuida da sua marca</p>
+        <h2 class="reveal">Especialistas em Propriedade Intelectual.</h2>
+        <ul class="team">
+          <li><b>Karina Fester</b><span>Fundadora. Graduada em Direito pela São Judas e pós-graduada em Direito Digital, Gestão da Inovação e Propriedade Intelectual pela PUC Minas. Mentora da Formação em Registro de Marcas certificada pelo MEC.</span></li>
+          <li><b>Aline Miranda</b><span>Sócia, especialista em registro de marcas, com formação pelo INPI e pela WIPO Academy (Organização Mundial da Propriedade Intelectual).</span></li>
+          <li><b>Aléxia Souza</b><span>Graduada em Direito pela Metodista de São Paulo e pós-graduada em Direito Empresarial pela EBRAD.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES E DEPOIMENTOS -->
   <section class="soft">
     <div class="wrap">
       <div class="center">
-        <p class="eyebrow">O que está incluso</p>
-        <h2 class="reveal">Um investimento único para proteger sua marca.</h2>
+        <p class="eyebrow">Casos de sucesso</p>
+        <h2 class="reveal">Quem já protegeu a marca com a K4.</h2>
       </div>
-      <div class="offer reveal">
-        <div class="offer-list">
-          <ul>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Atendimento personalizado</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Protocolo em até 24 horas</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Notificação mensal sobre o processo</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Processo 100% online</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Valor fixo durante todo o processo</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Garantia de registro ou nova tentativa sem custos*</li>
-          </ul>
-          <p class="note">*Conforme as condições do contrato.</p>
-        </div>
-        <div class="offer-pay">
-          <small>Condições facilitadas</small>
-          <div class="big">12x<em>sem juros</em></div>
-          <small>no cartão de crédito</small>
-          <a href="#consulta" class="btn">Quero registrar minha marca</a>
-        </div>
+      <div class="cases"><figure class="case reveal"><img src="img/case-luana.jpg" alt="Luana Leite" loading="lazy"><figcaption><b>Luana Leite</b><span>Use Lua</span></figcaption></figure><figure class="case reveal"><img src="img/case-dhiego.jpg" alt="Dhiego Rosa" loading="lazy"><figcaption><b>Dhiego Rosa</b><span>Grupo Escalada</span></figcaption></figure><figure class="case reveal"><img src="img/case-thiely.jpg" alt="Thiely Corsi" loading="lazy"><figcaption><b>Thiely Corsi</b><span>Rahsia</span></figcaption></figure><figure class="case reveal"><img src="img/case-rafael.jpg" alt="Rafael Santos" loading="lazy"><figcaption><b>Rafael Santos</b><span>1000 Marcas</span></figcaption></figure></div>
+      <div class="badges">
+        <div class="badge reveal"><span class="stars">★★★★★</span><b>Nota máxima no Google</b></div>
+        <div class="badge reveal"><span class="ra">RA</span><b>Nenhuma reclamação no Reclame Aqui</b></div>
       </div>
+      <div class="reviews"><figure class="review reveal"><p>“Um atendimento excepcional, amei a agilidade para responder as dúvidas em questão. Com certeza uma das melhores para registro de marca.”</p><footer><b>Larissa Rafaela</b><span>Google ★★★★★</span></footer></figure><figure class="review reveal"><p>“Uma equipe super atenciosa, me explicaram como será cada etapa e esclareceram todas as minhas dúvidas. Obrigada por me ajudarem no registro da minha marca!”</p><footer><b>Aline Fabiany</b><span>Google ★★★★★</span></footer></figure><figure class="review reveal"><p>“A Dra. Karina é extremamente dedicada e competente. Sem dúvidas que cada marca que for confiada a ela terá o melhor cuidado, zelo e atenção.”</p><footer><b>Gabriela Ribeiro</b><span>Google ★★★★★</span></footer></figure></div>
+    </div>
+  </section>
 
-      <div class="center" style="margin-top:72px">
-        <h3>Quem pode registrar uma marca?</h3>
-        <div class="chips">
-          <span>Pessoas físicas</span><span>Empresas</span><span>MEIs</span><span>Agências digitais</span><span>Infoprodutores</span><span>Influenciadores</span><span>Grandes empresas</span>
-        </div>
+  <!-- MÍDIA -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Na mídia</p>
+      <h2 class="reveal">Registro de marca em pauta no portal Migalhas.</h2>
+      <div class="news">
+        <a class="news-card reveal" href="https://www.migalhas.com.br/depeso/405913/como-o-registro-de-marca-pode-evitar-a-perda-do-nome-da-sua-empresa" target="_blank" rel="noopener"><img src="img/noticia-1.jpg" alt="" loading="lazy"><span>Como o registro de marca pode evitar a perda do nome da sua empresa</span><small>Ler no Migalhas →</small></a>
+        <a class="news-card reveal" href="https://www.migalhas.com.br/depeso/447062/voce-pode-perder-sua-marca-se-nao-registra-la-no-inpi" target="_blank" rel="noopener"><img src="img/noticia-2.jpg" alt="" loading="lazy"><span>Você pode perder sua marca se não registrá-la no INPI</span><small>Ler no Migalhas →</small></a>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section>
+  <section class="soft">
     <div class="wrap">
       <div class="center">
         <p class="eyebrow">Dúvidas frequentes</p>
@@ -340,10 +403,12 @@
       <div class="faq">
         <details><summary>Já tenho CNPJ e domínio. Ainda preciso registrar a marca?</summary><p>Sim. O CNPJ protege a razão social e o domínio protege só o endereço do site. Quem garante o uso exclusivo do nome e do logotipo no seu ramo é o registro no INPI.</p></details>
         <details><summary>Posso registrar a marca como pessoa física?</summary><p>Sim, desde que você exerça a atividade ligada à marca. Na consulta, avaliamos se é melhor registrar no seu nome ou no da empresa.</p></details>
-        <details><summary>É possível registrar a marca em nome de mais de uma pessoa?</summary><p>Sim. O INPI aceita a cotitularidade, ou seja, a marca pode pertencer a mais de uma pessoa ou empresa. Orientamos como fazer isso no seu caso.</p></details>
-        <details><summary>Quanto tempo leva o processo?</summary><p>O prazo depende da fila do INPI e de eventuais oposições. Protocolamos seu pedido em até 24 horas e, a partir daí, você já tem prioridade sobre pedidos posteriores. Na consulta, informamos a estimativa atual.</p></details>
+        <details><summary>Quanto tempo leva o processo?</summary><p>A análise completa do INPI leva, em média, de 15 a 18 meses. Protocolamos o pedido em até 24 horas e, a partir daí, você tem prioridade sobre pedidos posteriores. Quem vende em marketplaces e plataformas digitais pode optar pelo trâmite prioritário, que encurta esse prazo.</p></details>
+        <details><summary>Quanto custa registrar minha marca?</summary><p>Depende do plano e do número de classes em que a marca será protegida. Os honorários podem ser parcelados em até 12x e, quanto mais classes, menor o valor por classe. As taxas do INPI são pagas diretamente ao órgão, com desconto para MEI, ME e EPP. Envie seus dados e receba um orçamento personalizado.</p></details>
+        <details><summary>Quais documentos preciso enviar?</summary><p>Contrato social ou documento com foto (se for CNPJ, do sócio que assina pela empresa), o logotipo, se tiver (ele deve ser 100% original), e-mail, telefone e, se tiver, site ou Instagram.</p></details>
         <details><summary>O que acontece se alguém fizer oposição?</summary><p>Avisamos você e preparamos a defesa dentro do prazo legal. Oposições e exigências fazem parte do acompanhamento.</p></details>
         <details><summary>Por quanto tempo o registro vale?</summary><p>Por 10 anos a partir da concessão, com renovação ilimitada por períodos iguais.</p></details>
+        <details><summary>Depois do registro, preciso fazer mais alguma coisa?</summary><p>O INPI continua recebendo novos pedidos todos os dias, e alguém pode tentar registrar um nome parecido com o seu. Com a vigilância de marca (opcional), acompanhamos a Revista do INPI toda semana para apresentar oposição a tempo.</p></details>
       </div>
     </div>
   </section>
@@ -395,6 +460,13 @@
   const waLink = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   const DEFAULT_MSG = "Olá! Vim pelo site e quero registrar minha marca.";
   let lastMsg = DEFAULT_MSG;
+  let planoEscolhido = "";
+  document.querySelectorAll("[data-plano]").forEach((b) => b.addEventListener("click", () => {
+    planoEscolhido = b.dataset.plano;
+    document.querySelector("#consulta h3").textContent = `Orçamento: plano ${planoEscolhido}`;
+    (window.dataLayer = window.dataLayer || []).push({ event: "plan_click", plano: planoEscolhido });
+    setTimeout(() => document.getElementById("marca").focus({ preventScroll: true }), 600);
+  }));
 
   document.querySelectorAll(".js-wa").forEach((a) => {
     a.href = waLink(DEFAULT_MSG);
@@ -432,13 +504,13 @@
     const lead = {
       marca: form.marca.value.trim(), responsavel: form.responsavel.value.trim(),
       segmento: form.segmento.value.trim(), telefone: form.telefone.value.trim(),
-      email: form.email.value.trim(), origem: "lp-nova", url: location.href, ...utm()
+      email: form.email.value.trim(), plano: planoEscolhido, origem: "lp-nova", url: location.href, ...utm()
     };
     // Evento para o Google Tag Manager (conversão Google Ads / Meta / CRM)
     (window.dataLayer = window.dataLayer || []).push({ event: "generate_lead", lead });
 
     lastMsg = `Olá! Quero proteger minha marca.\n\nMarca: ${lead.marca}\nNome: ${lead.responsavel}` +
-              (lead.segmento ? `\nSegmento: ${lead.segmento}` : "") + `\nE-mail: ${lead.email}`;
+              (lead.segmento ? `\nSegmento: ${lead.segmento}` : "") + (lead.plano ? `\nPlano de interesse: ${lead.plano}` : "") + `\nE-mail: ${lead.email}`;
     form.classList.add("sent");
     form.querySelectorAll(".js-wa").forEach((a) => a.href = waLink(lastMsg));
     window.open(waLink(lastMsg), "_blank", "noopener");
