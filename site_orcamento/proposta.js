@@ -473,10 +473,11 @@
       var sel = id === state.plano;
       el.setAttribute("aria-checked", String(sel));
       el.tabIndex = sel ? 0 : -1;
-      $("[data-price]", el).textContent = num(parcela(id));
-      $("[data-old]", el).textContent = temDesc() ? CFG.parcelas + "x " + num(parcelaCheia(id)) : "";
-      $("[data-total]", el).textContent = "Total de honorários: " + brl(parcela(id) * CFG.parcelas) +
-        (state.ofertaPrio && state.prio ? " · + trâmite prioritário " + CFG.parcelas + "x " + brl(prioTotal() / CFG.parcelas) : "");
+      // cartões dos planos: sempre o valor de 1 classe
+      var p1 = precoParcela(id, 1);
+      $("[data-price]", el).textContent = num(p1);
+      $("[data-old]", el).textContent = temDesc() ? CFG.parcelas + "x " + num(plan(id).parcela[1]) : "";
+      $("[data-total]", el).textContent = "Valor para 1 classe · total de honorários: " + brl(p1 * CFG.parcelas);
       $("[data-pick]", el).textContent = sel ? "Plano selecionado" : "Selecionar este plano";
     });
     renderProg();
