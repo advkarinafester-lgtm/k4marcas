@@ -449,6 +449,17 @@ section { padding: 96px 0; position: relative; }
 /* Print */
 .print-only { display: none; }
 
+/* ---------- Trâmite prioritário por classe ---------- */
+.prio-cls { display: grid; gap: 8px; }
+.prio-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.prio-chips label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; border: 1.5px solid #4a3c55; border-radius: 999px; padding: 6px 12px 6px 8px; font: 600 13px var(--body); color: var(--muted); user-select: none; }
+.prio-chips label:has(input:checked) { border-color: var(--magenta); background: rgba(224, 24, 92, .14); color: var(--text); }
+.prio-chips label:has(input:disabled) { cursor: not-allowed; }
+.prio-chips input { accent-color: var(--magenta); width: 16px; height: 16px; margin: 0; }
+.prio-chips b { font-family: var(--head); color: #ff6b93; }
+.prio-chips select { font: 600 14px var(--body); color: var(--text); background: #120c18; border: 1px solid #3a3043; border-radius: 10px; padding: 8px 12px; }
+@media print { .prio-cls { display: none !important; } }
+
 /* =========================================================
    PDF em formato de slide (16:9), fundo claro e letras escuras.
    Usado quando o cliente clica em "Salvar em PDF" (window.print).

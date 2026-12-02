@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261130c" />
+  <link rel="stylesheet" href="styles.css?v=20261202" />
   <style>
     .gen { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; padding: 48px 0 80px; align-items: start; }
     .box { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
@@ -131,6 +131,11 @@
             <label><input type="checkbox" name="pr" checked /> Mostrar como opcional</label>
             <label><input type="checkbox" name="prOn" /> Já deixar marcado</label>
           </div>
+          <div id="pcBox" hidden>
+            <span class="hint" style="display:block;margin:6px 0">Aplicar o trâmite prioritário nas classes:</span>
+            <div class="checks" id="pcPick"></div>
+            <span class="hint">O cliente também pode ajustar essas classes na proposta.</span>
+          </div>
         </div>
         <label class="f full">Observações (aparecem no rodapé do investimento)<textarea name="o" placeholder="Ex.: Proposta inclui análise para as classes 25 e 35."></textarea></label>
       </div>
@@ -158,7 +163,7 @@
 </main>
 <div class="toast" id="toast">Copiado!</div>
 
-<script src="config.js?v=20261130c"></script>
+<script src="config.js?v=20261202"></script>
 <script>
 (function () {
   "use strict";
@@ -241,6 +246,12 @@
   function baseUrl() { return location.href.replace(/[^\/]*([?#].*)?$/, "") + "index.html"; }
 
   var current = { link: "", msg: "" };
+  var pcOff = [];
+  document.getElementById("pcPick").addEventListener("change", function (e) {
+    if (e.target.name !== "pcSel") return;
+    var n = +e.target.value;
+    pcOff = e.target.checked ? pcOff.filter(function (x) { return x !== n; }) : pcOff.concat(n);
+  });
 
   function update() {
     var offered = Array.prototype.slice.call(f.querySelectorAll('input[name="po"]:checked')).map(function (i) { return i.value; });
@@ -260,6 +271,21 @@
     if (offered.length && offered.length < CFG.planos.length) data.po = offered;
     if (f.o.value.trim()) data.o = f.o.value.trim();
     if (data.nc.length) data.cl = data.nc.length; else delete data.nc;
+    // classes com trâmite prioritário (subconjunto das classes marcadas)
+    var pcBox = document.getElementById("pcBox");
+    pcBox.hidden = !(data.prOn && data.nc);
+    if (data.prOn && data.nc) {
+      var pick = document.getElementById("pcPick");
+      var atuais = Array.prototype.map.call(pick.querySelectorAll("input"), function (i) { return +i.value; }).join(",");
+      if (atuais !== data.nc.join(",")) {
+        pick.innerHTML = data.nc.map(function (n) {
+          return '<label><input type="checkbox" name="pcSel" value="' + n + '"' + (pcOff.indexOf(n) < 0 ? " checked" : "") + " /> " + n + " · " + CFG.ncl[n - 1].nome + "</label>";
+        }).join("");
+      }
+      data.pc = data.nc.filter(function (n) { return pcOff.indexOf(n) < 0; });
+      if (!data.pc.length) { data.pc = data.nc.slice(0, 1); pcOff = pcOff.filter(function (n) { return n !== data.nc[0]; }); pick.querySelector('input[value="' + data.nc[0] + '"]').checked = true; }
+      if (data.pc.length === data.nc.length) delete data.pc;
+    }
     Object.keys(data).forEach(function (k) { if (data[k] === "" ) delete data[k]; });
 
     var link = baseUrl() + "?p=" + encode(data);
@@ -286,14 +312,15 @@
     f.d.disabled = f.bf.checked;
     f.vg.disabled = !f.vo.checked;
     document.getElementById("prioBox").hidden = data.t !== "ecom";
-    var taxa = CFG.taxaInpiPorClasse * data.cl + (data.prOn ? CFG.prioritario.taxaInpiPorClasse * data.cl : 0);
-    var prio = data.prOn ? CFG.prioritario.honorariosPorClasse * data.cl * (CFG.prioritario.descontoAplica ? 1 - (data.bf ? CAMP.desconto : data.d) / 100 : 1) : 0;
+    var nPrio = data.pc ? data.pc.length : data.cl;
+    var taxa = CFG.taxaInpiPorClasse * data.cl + (data.prOn ? CFG.prioritario.taxaInpiPorClasse * nPrio : 0);
+    var prio = data.prOn ? CFG.prioritario.honorariosPorClasse * nPrio * (CFG.prioritario.descontoAplica ? 1 - (data.bf ? CAMP.desconto : data.d) / 100 : 1) : 0;
     document.getElementById("mini").innerHTML =
       "<div><span>Plano</span><b>" + p.nome + " · " + data.cl + (data.cl > 1 ? " classes" : " classe") + "</b></div>" +
       (data.nc ? "<div><span>Classes</span><b>" + data.nc.join(", ") + "</b></div>" : "") +
       "<div><span>Parcela" + (prio ? " (plano + prioritário)" : "") + "</span><b>" + CFG.parcelas + "x " + BRL.format(parc + prio / CFG.parcelas) + (data.d || data.bf ? " <s style='color:var(--dim);font-weight:500'>" + BRL.format(p.parcela[data.cl] + prio / CFG.parcelas) + "</s>" : "") + "</b></div>" +
       "<div><span>Honorários do plano</span><b>" + BRL.format(parc * CFG.parcelas) + "</b></div>" +
-      (prio ? "<div><span>Trâmite prioritário (incluso)</span><b>" + BRL.format(prio) + "</b></div>" : "") +
+      (prio ? "<div><span>Trâmite prioritário (" + (data.pc ? (data.pc.length > 1 ? "classes " : "classe ") + data.pc.join(", ") : nPrio + (nPrio > 1 ? " classes" : " classe")) + ")</span><b>" + BRL.format(prio) + "</b></div>" : "") +
       "<div><span>Taxas INPI</span><b>" + BRL.format(taxa) + "</b></div>" +
       (data.vg ? "<div><span>Vigilância (mensal, à parte)</span><b>" + (vigValor(data.vg, data.cl) ? BRL.format(vigValor(data.vg, data.cl)) + "/mês" : "Sob consulta") + "</b></div>" : "") +
       "<div class='t'><span>Total estimado</span><b>" + BRL.format(parc * CFG.parcelas + prio + taxa) + "</b></div>";

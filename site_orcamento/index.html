@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261130c" />
+  <link rel="stylesheet" href="styles.css?v=20261202" />
 </head>
 <body>
 
@@ -376,6 +376,10 @@
       </div>
       <div class="addon-ctl">
         <label class="switch"><input type="checkbox" id="prio" /><span class="tr"></span>Incluir trâmite prioritário</label>
+        <div class="prio-cls" id="prioCls" hidden>
+          <span class="seg-label" id="prioClsLabel">Aplicar em quais classes?</span>
+          <div class="prio-chips" id="prioChips" role="group" aria-labelledby="prioClsLabel"></div>
+        </div>
         <div class="line"><span>Honorários (incluso no plano)</span><b data-f="prioHon"></b></div>
         <div class="line"><span>Taxa INPI do trâmite prioritário</span><b data-f="prioTaxa"></b></div>
       </div>
@@ -404,7 +408,7 @@
         <p class="ncl-note" id="nclNote" hidden></p>
         <div class="srow"><span>Honorários do plano (12x)</span><b data-s="honor"></b></div>
         <div class="srow disc" data-s-row="desc" hidden><span data-s="descLabel"></span><b data-s="desc"></b></div>
-        <div class="srow" data-s-row="prio" hidden><span>Trâmite prioritário (incluso, 12x)</span><b data-s="prio"></b></div>
+        <div class="srow" data-s-row="prio" hidden><span data-s="prioLabel">Trâmite prioritário (incluso, 12x)</span><b data-s="prio"></b></div>
         <div class="srow"><span data-s="taxaLabel">Taxas INPI (pagas ao órgão)</span><b data-s="taxa"></b></div>
         <div class="srow"><span>Total de honorários</span><b data-s="honorTotal"></b></div>
         <div class="srow sum"><span>Investimento total estimado</span><b data-s="total"></b></div>
@@ -529,7 +533,7 @@
 
 <a class="btn wa float-cta" id="floatCta" href="#investimento"><svg><use href="#i-wa"/></svg>Ver investimento e aceitar</a>
 
-<script src="config.js?v=20261130c"></script>
-<script src="proposta.js?v=20261130c"></script>
+<script src="config.js?v=20261202"></script>
+<script src="proposta.js?v=20261202"></script>
 </body>
 </html>

@@ -76,6 +76,9 @@
     consultor: String(data.r || "").trim(),
     ofertaPrio: data.pr === undefined || data.pr === null ? true : !(data.pr === 0 || data.pr === "0" || data.pr === false),
     prio: data.prOn === 1 || data.prOn === true,
+    // classes com trâmite prioritário (modo classes) ou quantidade (sem classes definidas)
+    pcIn: Array.isArray(data.pc) ? data.pc.map(Number) : null,
+    pq: parseInt(data.pq, 10) || 0,
     obs: String(data.o || "").trim(),
   };
 
@@ -138,6 +141,13 @@
   state.ncOrig = state.nc.slice();
   var MODO_CLASSES = state.nc.length > 0;
   if (MODO_CLASSES) state.classes = state.nc.length;
+  // classes que recebem o trâmite prioritário: as indicadas no gerador (dentre as da proposta) ou todas
+  state.pc = MODO_CLASSES
+    ? (state.pcIn ? state.nc.filter(function (n) { return state.pcIn.indexOf(n) >= 0; }) : state.nc.slice())
+    : [];
+  if (MODO_CLASSES && !state.pc.length) state.pc = state.nc.slice();
+  if (!state.pq) state.pq = state.classes;
+  function prioN() { return MODO_CLASSES ? state.pc.length : Math.min(state.pq, state.classes); }
   function mesmaLista(a, b) { return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); }
   function alteracoes() {
     return {
@@ -148,6 +158,8 @@
   function setClasses(arr) {
     state.nc = arr.filter(function (n, i, a) { return a.indexOf(n) === i; }).sort(function (a, b) { return a - b; });
     state.classes = state.nc.length;
+    state.pc = state.pc.filter(function (n) { return state.nc.indexOf(n) >= 0; });
+    if (!state.pc.length) { state.pc = state.nc.slice(0, 1); }
     render();
   }
   function listaClasses(arr) {
@@ -257,7 +269,7 @@
   function parcela(id) { return precoParcela(id, state.classes); }
   // Trâmite prioritário: somado aos honorários do plano e parcelado no mesmo nº de parcelas.
   function prioTotal() {
-    var v = CFG.prioritario.honorariosPorClasse * state.classes;
+    var v = CFG.prioritario.honorariosPorClasse * prioN();
     return CFG.prioritario.descontoAplica ? v * (1 - (state.bf ? CFG.campanha.desconto : state.desconto) / 100) : v;
   }
 
@@ -269,7 +281,7 @@
     var comPrio = state.ofertaPrio && state.prio;
     var prioHon = comPrio ? prioTotal() : 0;
     var taxaBase = CFG.taxaInpiPorClasse * state.classes;
-    var taxaPrio = comPrio ? CFG.prioritario.taxaInpiPorClasse * state.classes : 0;
+    var taxaPrio = comPrio ? CFG.prioritario.taxaInpiPorClasse * prioN() : 0;
     var taxa = taxaBase + taxaPrio;
     var parcelaFinal = pd + prioHon / CFG.parcelas;
     return { pc: pc, pd: pd, honorCheio: honorCheio, honor: honor, desc: honorCheio - honor, prioHon: prioHon,
@@ -427,6 +439,31 @@
     }).join("") : '<span class="empty">Nenhuma classe encontrada.</span>';
   }
 
+  // texto das classes com prioritário: "classes 25 e 35" ou "2 classes"
+  function prioTxt() {
+    if (MODO_CLASSES) return (state.pc.length > 1 ? "classes " : "classe ") + listaClasses(state.pc);
+    return plural(prioN());
+  }
+  function renderPrioCls() {
+    var box = $("#prioCls");
+    box.hidden = !(state.ofertaPrio && state.prio);
+    if (box.hidden) return;
+    if (MODO_CLASSES) {
+      $("#prioClsLabel").textContent = "Aplicar em quais classes?";
+      $("#prioChips").innerHTML = state.nc.map(function (n) {
+        var on = state.pc.indexOf(n) >= 0;
+        var ultima = on && state.pc.length === 1;
+        return '<label title="' + (ultima ? "Mantenha ao menos 1 classe com trâmite prioritário, ou desligue a opção acima" : escH(CFG.ncl[n - 1].nome)) + '"><input type="checkbox" name="pc" value="' + n + '"' + (on ? " checked" : "") + (ultima ? " disabled" : "") +
+          ' /><b>' + n + "</b>" + escH(CFG.ncl[n - 1].nome) + "</label>";
+      }).join("");
+    } else {
+      $("#prioClsLabel").textContent = "Em quantas classes?";
+      var opts = "";
+      for (var i = 1; i <= state.classes; i++) opts += '<option value="' + i + '"' + (i === prioN() ? " selected" : "") + ">" + plural(i) + "</option>";
+      $("#prioChips").innerHTML = '<select name="pq" aria-label="Quantidade de classes com trâmite prioritário">' + opts + "</select>";
+    }
+  }
+
   function render() {
     // segment
     $$("#classSeg button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.n === state.classes)); });
@@ -457,8 +494,9 @@
     setF("aPartir", brl(state.recomendado ? parcela(state.recomendado) : minParcela));
 
     setF("prioHon", "+ " + CFG.parcelas + "x " + brl(prioTotal() / CFG.parcelas) + " (" + brl(prioTotal()) + ")");
-    setF("prioTaxa", brl(CFG.prioritario.taxaInpiPorClasse * state.classes) + " (" + brl(CFG.prioritario.taxaInpiPorClasse) + "/classe)");
+    setF("prioTaxa", brl(CFG.prioritario.taxaInpiPorClasse * prioN()) + " (" + brl(CFG.prioritario.taxaInpiPorClasse) + "/classe)");
     $("#prio").checked = state.prio;
+    renderPrioCls();
 
     setS("plano", p.nome);
     setS("classes", plural(state.classes) + (MODO_CLASSES ? " — " + listaClasses(state.nc) : ""));
@@ -472,6 +510,7 @@
     setS("desc", "− " + brl(r.desc));
     $('[data-s-row="prio"]').hidden = !r.prioHon;
     setS("prio", CFG.parcelas + "x " + brl(r.prioHon / CFG.parcelas) + " = " + brl(r.prioHon));
+    setS("prioLabel", "Trâmite prioritário — " + prioTxt() + " (incluso, 12x)");
     setS("taxa", brl(r.taxa));
     setS("total", brl(r.total));
     setS("honorTotal", brl(r.honorTotal));
@@ -491,7 +530,7 @@
       "• Plano: " + p.nome,
       "• Classes: " + state.classes + (MODO_CLASSES ? " (" + listaClasses(state.nc) + ")" : ""),
       difere ? "• Alterei as classes da proposta original (" + listaClasses(state.ncOrig) + ")" + (alt.add.length ? " — incluí " + listaClasses(alt.add) : "") + (alt.rem.length ? " — removi " + listaClasses(alt.rem) : "") : null,
-      r.prioHon ? "• Trâmite prioritário: sim (incluso no plano)" : null,
+      r.prioHon ? "• Trâmite prioritário: sim — " + prioTxt() + " (incluso no plano)" : null,
       "• Honorários: " + CFG.parcelas + "x " + brl(r.parcelaFinal) + " (total " + brl(r.honorTotal) + ")" + (temDesc() ? " — " + offTxt() + " no plano" : ""),
       vig ? "• " + vig.nome + ": " + (vig.valor ? brl(vig.valor) + "/mês" : "sob consulta") : null,
       "• Taxas INPI estimadas: " + brl(r.taxa) + (r.taxaPrio ? " (pedido " + brl(r.taxaBase) + " + prioritário " + brl(r.taxaPrio) + ")" : ""),
@@ -512,6 +551,15 @@
   }
 
   $("#prio").addEventListener("change", function (e) { state.prio = e.target.checked; render(); });
+  $("#prioChips").addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.name === "pc") {
+      var n = +t.value;
+      state.pc = t.checked ? state.pc.concat(n).sort(function (a, b) { return a - b; }) : state.pc.filter(function (x) { return x !== n; });
+    }
+    if (t.name === "pq") state.pq = +t.value;
+    render();
+  });
   render();
 
   // ---------- chart ----------

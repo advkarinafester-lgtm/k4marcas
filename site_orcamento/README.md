@@ -29,6 +29,8 @@ As seções exclusivas de e-commerce estão marcadas com `data-tipo="ecom"` no `
 - A vigilância de marca é opcional, como o trâmite prioritário: o cliente liga a chave
   "Incluir vigilância de marca" ou clica em "Contratar" no plano. No gerador, "Mostrar como
   opcional" (desmarcado = a seção não aparece) e "Já deixar marcado".
+- Trâmite prioritário por classe: o gerador marca em quais classes aplicar (padrão: todas) e o
+  cliente ajusta na proposta; honorários (R$ 798) e taxa INPI (R$ 445) contam só essas classes.
 - Serviços avulsos: ocultos por padrão; aparecem só se o gerador marcar "Mostrar a tabela
   de serviços avulsos na proposta".
 - Textos e valores ficam em `config.js` (`ncl`, `vigilancia`, `avulsos`).
