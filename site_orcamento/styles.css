@@ -543,7 +543,6 @@ section { padding: 96px 0; position: relative; }
 
   /* capa */
   .hero { background: #fff !important; }
-  .hero-logo:not(.print-only) { display: none !important; }
   .hero-logo.print-only { display: block !important; width: 170px !important; margin-bottom: 22px !important; }
   .hero h1 .hl { background: none; -webkit-text-fill-color: var(--magenta); color: var(--magenta) !important; }
   .client-card { background: var(--panel) !important; border: 1px solid var(--line) !important; box-shadow: none !important; }
